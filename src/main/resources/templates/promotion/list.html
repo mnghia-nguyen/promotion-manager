@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Promotion</title>
+</head>
+<body>
+
+<h2>Danh sách khuyến mãi</h2>
+
+<form th:action="@{/promotions/save}" method="post" th:object="${promotion}">
+    Title: <input type="text" th:field="*{title}"/><br/>
+    Start: <input type="date" th:field="*{startTime}"/><br/>
+    End: <input type="date" th:field="*{endTime}"/><br/>
+    Discount: <input type="number" th:field="*{discountAmount}"/><br/>
+    Detail: <input type="text" th:field="*{detail}"/><br/>
+    <button type="submit">Add</button>
+</form>
+
+<hr/>
+
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Discount</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="p : ${promotions}">
+        <td th:text="${p.title}"></td>
+        <td th:text="${p.startTime}"></td>
+        <td th:text="${p.endTime}"></td>
+        <td th:text="${p.discountAmount}"></td>
+        <td>
+            <a th:href="@{'/promotions/delete/' + ${p.id}}">Delete</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
